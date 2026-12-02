@@ -176,7 +176,7 @@ export default function Navbar() {
             </button>
 
             <Link
-              to='{config.getApiUrl(config.endpoints.LOG_IN)}'
+              to={config.getApiUrl(config.endpoints.LOG_IN)}
               className="hidden sm:inline text-sm font-medium text-ink/80 hover:text-ink dark:text-paper/80 dark:hover:text-paper transition-colors"
             >
               Log in
