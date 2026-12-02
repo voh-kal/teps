@@ -1,7 +1,7 @@
 // API Configuration
 const config = {
-  API_BASE_URL: import.meta.env.VITE_BASE_URL || 'https://app.eventeps.com',
-  STORAGE_BASE_URL: import.meta.env.VITE_STORAGE_BASE_URL || 'https://app.eventeps.com/storage/assets/images',
+  API_BASE_URL: 'https://app.eventeps.com',
+  STORAGE_BASE_URL: 'https://app.eventeps.com/storage/assets/images',
   
   // API Endpoints
   endpoints: {
