@@ -1,14 +1,15 @@
 import { useAuth } from './useAuth';
+import config from '../config/api';
 
 export function useCreateEvent() {
     const { isAuthenticated } = useAuth();
     
     const handleCreateEvent = () => {
         if (isAuthenticated) {
-            window.location.href = `${import.meta.env.VITE_BASE_URL}/users/general/dashboard`;
+            window.location.href = `${config.API_BASE_URL}/users/general/dashboard`;
         } else {
             const redirect = '/create-event';
-            window.location.href = `${import.meta.env.VITE_BASE_URL}/sso/token?redirect=${encodeURIComponent(redirect)}`;
+            window.location.href = `${config.API_BASE_URL}/sso/token?redirect=${encodeURIComponent(redirect)}`;
         }
     };
 

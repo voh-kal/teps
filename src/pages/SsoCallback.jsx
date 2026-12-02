@@ -8,7 +8,6 @@ export default function SsoCallback() {
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         const token = params.get('token');
-        const redirect = params.get('redirect') || '/';
 
         if (!token) {
             navigate('/login');
@@ -25,13 +24,13 @@ export default function SsoCallback() {
                 if (data.token) {
                     localStorage.setItem('auth_token', data.token);
                     localStorage.setItem('user', JSON.stringify(data.user));
-                    window.location.href = `${import.meta.env.VITE_BASE_URL}/users/dashboard`;
+                    window.location.href = `${config.API_BASE_URL}/users/dashboard`;
                 } else {
                     navigate('/login');
                 }
             })
             .catch(() => navigate('/login'));
-    }, []);
+    }, [navigate]);
 
     return <p>Authenticating...</p>;
 }
